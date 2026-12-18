@@ -747,6 +747,7 @@ class NarwhalsTransformHandler(TransformHandler[DataFrame]):
         filter_schemas: dict[int, Schema] | None = None,
     ) -> str | None:
         native_df = df.to_native()
+        printer: Callable[[str, list[str], Transform], str]
         if nw.dependencies.is_pandas_dataframe(native_df):
             printer = partial(
                 python_print_pandas,
